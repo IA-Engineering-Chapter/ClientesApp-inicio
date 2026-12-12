@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: clientes-app
+  datasource:
+    url: jdbc:h2:mem:clientes;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+  sql:
+    init:
+      mode: always        # ejecuta schema.sql y data.sql al arrancar
+      encoding: UTF-8
+  h2:
+    console:
+      enabled: true       # solo en desarrollo; desactivar en produccion
+      path: /h2-console
+
+server:
+  port: 8080
+
+management:
+  endpoint:
+    shutdown:
+      enabled: true       # POST /actuator/shutdown detiene la app; solo en desarrollo
+  endpoints:
+    web:
+      exposure:
+        include: health,info,shutdown
